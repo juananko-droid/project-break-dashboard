@@ -201,3 +201,198 @@ main {
     color: #ffffff;
 }
 
+/* ==========================
+   GESTOR DE ENLACES FAVORITOS
+   ========================== */
+
+.links-container {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 25px;
+    background-color: #1e293b;
+    color: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px #00000030;
+}
+
+#links-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+#links-form input {
+    padding: 12px;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+#links-form button {
+    padding: 12px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#links-form button:hover {
+    background-color: #1d4ed8;
+}
+
+#links-list {
+    list-style: none;
+    padding: 0;
+}
+
+#links-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #334155;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    gap: 10px;
+}
+
+#links-list a {
+    color: #38bdf8;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+#links-list button {
+    background-color: #dc2626;
+    color: white;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .links-container {
+        margin: 15px;
+        padding: 15px;
+    }
+}
+
+/* ==========================
+   APLICACIÓN METEOROLÓGICA
+   ========================== */
+
+.tiempo-container {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 25px;
+    background-color: #1e293b;
+    color: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px #00000030;
+}
+
+/* Formulario */
+
+#tiempo-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#tiempo-form input {
+    padding: 12px;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+#tiempo-form button {
+    padding: 12px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#tiempo-form button:hover {
+    background-color: #1d4ed8;
+}
+
+/* Resultados meteorológicos */
+
+#tiempo-resultado {
+    text-align: center;
+    margin-top: 25px;
+    padding: 20px;
+    background-color: #334155;
+    border-radius: 12px;
+}
+
+#nombre-ciudad {
+    font-size: 28px;
+}
+
+#icono-tiempo {
+    font-size: 80px;
+}
+
+#temperatura {
+    font-size: 55px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+#descripcion {
+    font-size: 20px;
+    color: #cbd5e1;
+}
+
+/* Detalles meteorológicos */
+
+.tiempo-detalles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.tiempo-detalles p {
+    background-color: #1e293b;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.tiempo-detalles span {
+    display: block;
+    font-size: 20px;
+    font-weight: bold;
+    color: #38bdf8;
+    margin-top: 10px;
+}
+
+/* Mensajes */
+
+#mensaje {
+    text-align: center;
+    margin-top: 15px;
+    color: #fbbf24;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .tiempo-container {
+        margin: 15px;
+        padding: 15px;
+    }
+
+    .tiempo-detalles {
+        grid-template-columns: 1fr;
+    }
+}

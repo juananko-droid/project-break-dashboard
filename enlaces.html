@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis enlaces favoritos</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <script src="./js/enlaces.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <h1>Mis enlaces favoritos</h1>
+        <nav>
+            <a href="./index.html">Volver al Dashboard</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="links-container">
+
+            <h2>Añadir favorito</h2>
+
+           <form id="links-form">
+
+    <label for="link-name">Nombre</label>
+    <input type="text"
+           id="link-name"
+           placeholder="Nombre del enlace"
+           required>
+
+    <label for="link-url">Dirección URL</label>
+    <input type="text"
+           id="link-url"
+           placeholder="Ej. github.com o https://github.com"
+           required>
+
+    <button type="submit">Añadir favorito</button>
+
+</form>
+
+            </form>
+
+            <h2>Mis favoritos</h2>
+
+            <ul id="links-list"></ul>
+
+        </section>
+    </main>
+
+</body>
+</html>

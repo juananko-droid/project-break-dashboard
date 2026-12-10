@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>El tiempo</title>
+
+    <link rel="stylesheet" href="./css/style.css">
+    <script src="./js/tiempo.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <h1>🌤️ El tiempo</h1>
+        <p>Consulta el tiempo de cualquier ciudad</p>
+    </header>
+
+    <main>
+
+        <section class="tiempo-container">
+
+            <form id="tiempo-form">
+
+                <label for="ciudad">Ciudad</label>
+
+                <input
+                    type="text"
+                    id="ciudad"
+                    placeholder="Ej. Madrid"
+                    required
+                >
+
+                <button type="submit">Buscar</button>
+
+            </form>
+
+            <p id="mensaje" role="status"></p>
+
+            <div id="tiempo-resultado" hidden>
+
+                <h2 id="nombre-ciudad"></h2>
+
+                <div id="icono-tiempo"></div>
+
+                <p id="temperatura"></p>
+
+                <p id="descripcion"></p>
+
+                <div class="tiempo-detalles">
+
+                    <p>💧 Humedad:
+                        <span id="humedad"></span>
+                    </p>
+
+                    <p>💨 Viento:
+                        <span id="viento"></span>
+                    </p>
+
+                    <p>🌡️ Sensación térmica:
+                        <span id="sensacion"></span>
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
