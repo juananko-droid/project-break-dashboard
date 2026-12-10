@@ -1,0 +1,61 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #080f1c;
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+}
+
+header a {
+    color: #38bdf8;
+    text-decoration: none;
+}
+main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+    padding: 20px;
+}
+.reloj-contenedor {
+    background-color: rgba(17, 24, 39, 0.85);
+    border: 1px solid #334155;
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    width: 100%;
+    max-width: 600px;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(10px);
+}
+#reloj {
+    font-family: monospace;
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    color: #38bdf8;
+    text-shadow: 0 0 15px #38bdf8;
+}
+
+#fecha {
+    font-size: 1.5rem;
+    margin-top: 15px;
+}
+
+#mensaje {
+    color: #fbbf24;
+    font-size: 1.2rem;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #334155;
+}
