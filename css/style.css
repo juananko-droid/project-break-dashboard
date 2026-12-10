@@ -59,3 +59,145 @@ main {
     padding-top: 20px;
     border-top: 1px solid #334155;
 }
+/* Contenedor principal centrado como tarjeta */
+.password-contenedor {
+    max-width: 440px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: #161b26; /* Un tono ligeramente más claro que tu fondo */
+    border: 1px solid #2d3748;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    color: #f8fafc;
+    font-family: system-ui, -apple-system, sans-serif;
+    display: flex;
+    flex-direction: column;
+    gap: 18px; /* Separa todos los bloques automáticamente */
+}
+
+.password-contenedor h2 {
+    margin: 0 0 5px 0;
+    font-size: 1.4rem;
+    text-align: center;
+    color: #ffffff;
+}
+
+/* Campo de longitud */
+.password-contenedor > label {
+    font-weight: 500;
+    color: #cbd5e1;
+    margin-bottom: -10px;
+}
+
+#longitud {
+    width: 100%;
+    padding: 10px 12px;
+    background-color: #0b0f19;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+/* Opciones en cuadrícula limpia (2 columnas) */
+.opciones {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 15px;
+    background-color: #0f1420;
+    border-radius: 8px;
+    border: 1px solid #1e293b;
+}
+
+.opciones label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    color: #e2e8f0;
+    user-select: none;
+}
+
+.opciones input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: #3b82f6; /* Azul moderno */
+    cursor: pointer;
+}
+
+/* Botón principal atractivo */
+#btnGenerator {
+    padding: 14px;
+    background-color: #3b82f6;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+#btnGenerator:hover {
+    background-color: #2563eb;
+}
+
+#btnGenerator:active {
+    transform: scale(0.98);
+}
+
+/* Recuadro destacado para la contraseña generada */
+/* Contenedor horizontal para el resultado y el botón de copiar */
+.resultado-grupo {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+}
+
+#resultado {
+    flex: 1; /* Ocupa todo el espacio disponible a la izquierda */
+    margin: 0;
+    padding: 14px;
+    min-height: 24px;
+    background-color: #090d16;
+    border: 1px dashed #3b82f6;
+    border-radius: 8px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 1.15rem;
+    font-weight: bold;
+    color: #38bdf8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    letter-spacing: 1.5px;
+    word-break: break-all;
+}
+
+#btnCopiar {
+    padding: 0 18px;
+    background-color: #1e293b;
+    color: #f8fafc;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+#btnCopiar:hover {
+    background-color: #334155;
+    border-color: #475569;
+}
+
+/* Estilo temporal cuando se copia con éxito */
+#btnCopiar.copiado {
+    background-color: #10b981;
+    border-color: #059669;
+    color: #ffffff;
+}
+
