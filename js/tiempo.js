@@ -1,5 +1,7 @@
-// Selección de elementos del DOM
+// API KEY
+const apiKey = "bc7e2f37536645c9832175641260212";
 
+// Selección de elementos del DOM
 const formulario = document.getElementById("tiempo-form");
 const ciudad = document.getElementById("ciudad");
 const mensaje = document.getElementById("mensaje");
@@ -12,9 +14,9 @@ const descripcion = document.getElementById("descripcion");
 const humedad = document.getElementById("humedad");
 const viento = document.getElementById("viento");
 const sensacion = document.getElementById("sensacion");
+const precipitaciones = document.getElementById("precipitaciones");
 
 // Evento de búsqueda
-
 formulario.addEventListener("submit", (e) => {
 
     e.preventDefault();
@@ -26,10 +28,80 @@ formulario.addEventListener("submit", (e) => {
         return;
     }
 
-    resultado.hidden = true;
-
-    mensaje.textContent = `Buscando el tiempo en ${ciudadBuscada}...`;
-
-    console.log(ciudadBuscada);
+    obtenerTiempo(ciudadBuscada);
 
 });
+
+// Petición a WeatherAPI
+async function obtenerTiempo(city) {
+
+    resultado.hidden = true;
+
+    mensaje.textContent = `Buscando el tiempo en ${city}...`;
+
+    const url = `https://api.weatherapi.com/v1/forecast.json?key=${apiKey}&q=${encodeURIComponent(city)}&days=1&aqi=no&lang=es`;
+
+    try {
+
+        const respuesta = await fetch(url);
+
+        if (!respuesta.ok) {
+            throw new Error("No se pudo consultar el tiempo");
+        }
+
+        const datos = await respuesta.json();
+
+        console.log(datos);
+
+        mostrarTiempo(datos);
+
+        mensaje.textContent = "";
+
+    } catch (error) {
+
+        mensaje.textContent = error.message;
+
+        console.error(error);
+
+    }
+}
+
+// Mostrar los datos en el DOM
+function mostrarTiempo(datos) {
+
+    nombreCiudad.textContent =
+        `${datos.location.name}, ${datos.location.country}`;
+
+    temperatura.textContent =
+        `${datos.current.temp_c} °C`;
+
+    descripcion.textContent =
+        datos.current.condition.text;
+
+    humedad.textContent =
+        `${datos.current.humidity} %`;
+
+    viento.textContent =
+        `${datos.current.wind_kph} km/h`;
+
+    sensacion.textContent =
+        `${datos.current.feelslike_c} °C`;
+
+    precipitaciones.textContent =
+        `${datos.current.precip_mm} mm`;
+
+    // Crear el icono meteorológico
+    const icono = document.createElement("img");
+
+    icono.src = `https:${datos.current.condition.icon}`;
+    icono.alt = datos.current.condition.text;
+
+    iconoTiempo.innerHTML = "";
+    iconoTiempo.appendChild(icono);
+
+    // Mostrar el resultado
+    resultado.hidden = false;
+}
+
+// Mostrar una ciudad al cargar la página
+obtenerTiempo("Coslada");
