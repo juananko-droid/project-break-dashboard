@@ -5,8 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard</title>
 
-    <script src="./js/fondos.js" defer></script>
      <link rel="stylesheet" href="./css/style.css">
+     <script src="./js/config.js" defer></script>
+<script src="./js/fondos.js" defer></script>
+<script src="./js/reloj.js" defer></script>
+<script src="./js/tiempo.js" defer></script>
+
 </head>
 <body>
    
@@ -28,8 +32,50 @@
         <a href="./reloj.html">Abrir reloj</a>
     </section>
 
-    <section class="dashboard-card">
-        <h2>🌤️ El tiempo</h2>
+    <!-- <section class="dashboard-card">
+        <h2>🌤️ El tiempo</h2> -->
+
+        <section class="dashboard-card">
+
+    <h2>🌤️ El tiempo</h2>
+
+    <form id="tiempo-form">
+        <input type="text"
+               id="ciudad"
+               placeholder="Buscar ciudad"
+               required>
+
+        <button type="submit">Buscar</button>
+    </form>
+
+    <p id="mensaje-tiempo" role="status"></p>
+
+    <div id="tiempo-resultado" hidden>
+
+        <h3 id="nombre-ciudad"></h3>
+
+        <div id="icono-tiempo"></div>
+
+        <p id="temperatura"></p>
+        <p id="descripcion"></p>
+
+        <div class="tiempo-detalles">
+            <p>💧 <span id="humedad"></span></p>
+            <p>💨 <span id="viento"></span></p>
+            <p>🌡️ <span id="sensacion"></span></p>
+            <p>🌧️ <span id="precipitaciones"></span></p>
+        </div>
+
+        <section class="prevision-container">
+            <h3>Previsión por horas</h3>
+            <div id="prevision-horas"></div>
+        </section>
+
+    </div>
+
+    <a href="./tiempo.html">Ver estación meteorológica</a>
+
+</section>
 
         <a href="./tiempo.html">Ver previsión</a>
     </section>
