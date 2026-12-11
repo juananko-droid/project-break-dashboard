@@ -544,12 +544,19 @@ body.dashboard {
 }
 .dashboard-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+
+    grid-template-areas:
+        "tiempo reloj"
+        "tiempo password"
+        "tiempo enlaces";
+
     gap: 20px;
     width: 100%;
-    max-width: 1200px;
+    max-width: 1400px;
     margin: 30px auto;
     padding: 20px;
+    align-items: stretch;
 }
 
 .dashboard-card {
@@ -577,9 +584,66 @@ body.dashboard {
 }
 
 @media (max-width: 768px) {
-
     .dashboard-grid {
+        grid-template-columns: minmax(0, 1fr);
+
+        grid-template-areas:
+            "tiempo"
+            "reloj"
+            "password"
+            "enlaces";
+    }
+}
+
+.dashboard-card .password-contenedor,
+.dashboard-card .links-container {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0 0 20px;
+    padding: 15px;
+    background: transparent;
+    box-shadow: none;
+    border: none;
+}
+
+.dashboard-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.dashboard-card #resultado {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-grid {
+    align-items: stretch;
+}
+
+@media (max-width: 480px) {
+    .dashboard-card .opciones {
         grid-template-columns: 1fr;
     }
 
+    .resultado-grupo {
+        flex-wrap: wrap;
+    }
+}
+/* Orden de las tarjetas del dashboard */
+.card-tiempo {
+    grid-area: tiempo;
+}
+
+.card-reloj {
+    grid-area: reloj;
+}
+
+.card-password {
+    grid-area: password;
+}
+
+.card-enlaces {
+    grid-area: enlaces;
 }
