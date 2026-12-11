@@ -634,6 +634,7 @@ body.dashboard {
 /* Orden de las tarjetas del dashboard */
 .card-tiempo {
     grid-area: tiempo;
+    align-self: start;
 }
 
 .card-reloj {
@@ -646,4 +647,37 @@ body.dashboard {
 
 .card-enlaces {
     grid-area: enlaces;
+}
+
+.card-tiempo > a {
+    display: block;
+    margin-top: 25px;
+    padding: 12px;
+    text-align: center;
+    background-color: #1e293b;
+    border-radius: 10px;
+    transition: background-color 0.3s;
+}
+
+.card-tiempo > a:hover {
+    background-color: #334155;
+}
+
+#prevision-horas {
+    scrollbar-width: thin;
+    scrollbar-color: #38bdf8 #1e293b;
+}
+
+#prevision-horas::-webkit-scrollbar {
+    height: 8px;
+}
+
+#prevision-horas::-webkit-scrollbar-track {
+    background: #1e293b;
+    border-radius: 10px;
+}
+
+#prevision-horas::-webkit-scrollbar-thumb {
+    background: #38bdf8;
+    border-radius: 10px;
 }
