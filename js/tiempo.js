@@ -36,7 +36,7 @@ async function obtenerTiempo(city) {
 
     mensaje.textContent = `Buscando el tiempo en ${city}...`;
 
-    const url = `https://api.weatherapi.com/v1/forecast.json?key=${apiKey}&q=${encodeURIComponent(city)}&days=1&aqi=no&lang=es`;
+    const url = `https://snowy-limit-cf22.juananko.workers.dev/?q=${encodeURIComponent(city)}`;
 
     try {
 
