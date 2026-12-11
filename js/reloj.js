@@ -18,6 +18,12 @@ function obtenerMensaje(minutosDelDia) {
 }
 
 function actualizarReloj() {
+  const elReloj = document.getElementById("reloj");
+  const elFecha = document.getElementById("fecha");
+  const elMensaje = document.getElementById("mensaje");
+
+  if (!elReloj || !elFecha || !elMensaje) return;
+
   const ahora = new Date();
   const horas = String(ahora.getHours()).padStart(2, "0");
   const minutos = String(ahora.getMinutes()).padStart(2, "0");
@@ -31,11 +37,10 @@ function actualizarReloj() {
 
   const minutosDelDia = ahora.getHours() * 60 + ahora.getMinutes();
 
-  document.getElementById("reloj").textContent = horaCompleta;
-  document.getElementById("fecha").textContent = fechaCompleta;
-  document.getElementById("mensaje").textContent = obtenerMensaje(minutosDelDia);
+  elReloj.textContent = horaCompleta;
+  elFecha.textContent = fechaCompleta;
+  elMensaje.textContent = obtenerMensaje(minutosDelDia);
 }
 
 actualizarReloj();
 setInterval(actualizarReloj, 1000);
-

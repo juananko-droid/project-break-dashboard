@@ -1,7 +1,7 @@
 // Selección de elementos del DOM
 const formulario = document.getElementById("tiempo-form");
 const ciudad = document.getElementById("ciudad");
-const mensaje = document.getElementById("mensaje");
+const mensaje = document.getElementById("mensaje-tiempo");
 const resultado = document.getElementById("tiempo-resultado");
 
 const nombreCiudad = document.getElementById("nombre-ciudad");
