@@ -1,6 +1,3 @@
-// API KEY
-const apiKey = "bc7e2f37536645c9832175641260212";
-
 // Selección de elementos del DOM
 const formulario = document.getElementById("tiempo-form");
 const ciudad = document.getElementById("ciudad");
@@ -54,8 +51,9 @@ async function obtenerTiempo(city) {
         console.log(datos);
 
         mostrarTiempo(datos);
+        mostrarPrevision(datos);
 
-        mensaje.textContent = "";
+mensaje.textContent = "";
 
     } catch (error) {
 
@@ -67,7 +65,10 @@ async function obtenerTiempo(city) {
 }
 
 // Mostrar los datos en el DOM
+
+
 function mostrarTiempo(datos) {
+
 
     nombreCiudad.textContent =
         `${datos.location.name}, ${datos.location.country}`;
@@ -105,3 +106,33 @@ function mostrarTiempo(datos) {
 
 // Mostrar una ciudad al cargar la página
 obtenerTiempo("Coslada");
+
+function mostrarPrevision(datos) {
+
+    const contenedor = document.getElementById("prevision-horas");
+
+    const horas = datos.forecast.forecastday[0].hour;
+
+    contenedor.innerHTML = "";
+
+    horas.forEach(hora => {
+
+        const tarjeta = document.createElement("article");
+
+        tarjeta.classList.add("tarjeta-hora");
+
+        tarjeta.innerHTML = `
+            <h3>${hora.time.split(" ")[1]}</h3>
+
+            <img
+                src="https:${hora.condition.icon}"
+                alt="${hora.condition.text}"
+            >
+
+            <p>${hora.temp_c} °C</p>
+        `;
+
+        contenedor.appendChild(tarjeta);
+
+    });
+}

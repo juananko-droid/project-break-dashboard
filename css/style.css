@@ -286,13 +286,11 @@ main {
    ========================== */
 
 .tiempo-container {
-    max-width: 600px;
-    margin: 40px auto;
-    padding: 25px;
-    background-color: #1e293b;
-    color: white;
-    border-radius: 15px;
-    box-shadow: 0 4px 15px #00000030;
+    width: 100%;
+    max-width: 900px;
+    min-width: 0;
+    box-sizing: border-box;
+    overflow: hidden;
 }
 
 /* Formulario */
@@ -326,12 +324,11 @@ main {
 
 /* Resultados meteorológicos */
 
-#tiempo-resultado {
-    text-align: center;
-    margin-top: 25px;
-    padding: 20px;
-    background-color: #334155;
-    border-radius: 12px;
+#tiempo-resultado,
+.prevision-container {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
 }
 
 #nombre-ciudad {
@@ -394,5 +391,145 @@ main {
 
     .tiempo-detalles {
         grid-template-columns: 1fr;
+    }
+}
+
+/* ESTACIÓN METEOROLÓGICA */
+
+.tiempo-container {
+    width: 100%;
+    max-width: 900px;
+    min-width: 0;
+    margin: 20px auto;
+    padding: 25px;
+    background: rgba(17, 24, 39, 0.85);
+    border: 1px solid #334155;
+    border-radius: 20px;
+    color: white;
+    backdrop-filter: blur(10px);
+}
+
+#tiempo-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+#tiempo-form input {
+    flex: 1;
+    min-width: 120px;
+    padding: 12px;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    background: #1e293b;
+    color: white;
+}
+
+#tiempo-form button {
+    padding: 12px 20px;
+    background: #38bdf8;
+    color: #0f172a;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+#tiempo-form button:hover {
+    background: #7dd3fc;
+}
+
+#tiempo-resultado {
+    text-align: center;
+}
+
+#nombre-ciudad {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+#icono-tiempo img {
+    width: 100px;
+}
+
+#temperatura {
+    font-size: 3.5rem;
+    color: #38bdf8;
+    font-weight: bold;
+}
+
+#descripcion {
+    margin-bottom: 20px;
+}
+
+.tiempo-detalles {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.tiempo-detalles p {
+    background: #1e293b;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.prevision-container {
+    margin-top: 30px;
+}
+
+.prevision-container h2 {
+    margin-bottom: 15px;
+}
+
+#prevision-horas {
+    display: flex;
+    flex-wrap: nowrap;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    gap: 12px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 15px;
+    box-sizing: border-box;
+    scroll-snap-type: x mandatory;
+}
+
+.tarjeta-hora {
+    flex: 0 0 100px;
+    box-sizing: border-box;
+    scroll-snap-align: start;
+}
+
+.tarjeta-hora img {
+    width: 55px;
+}
+
+.tarjeta-hora p {
+    color: #38bdf8;
+    font-weight: bold;
+}
+
+@media (max-width: 600px) {
+
+    .tiempo-container {
+        padding: 15px;
+    }
+
+    .tiempo-detalles {
+        grid-template-columns: 1fr;
+    }
+
+    #tiempo-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #temperatura {
+        font-size: 2.5rem;
     }
 }
