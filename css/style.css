@@ -560,6 +560,8 @@ body.dashboard {
 }
 
 .dashboard-card {
+    display: flex;
+    flex-direction: column;
     background: rgba(17, 24, 39, 0.85);
     border: 1px solid #334155;
     border-radius: 20px;
@@ -607,19 +609,9 @@ body.dashboard {
     border: none;
 }
 
-.dashboard-card {
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-}
-
 .dashboard-card #resultado {
     min-width: 0;
     overflow-wrap: anywhere;
-}
-
-.dashboard-grid {
-    align-items: stretch;
 }
 
 @media (max-width: 480px) {
@@ -648,8 +640,6 @@ body.dashboard {
 .card-enlaces {
     grid-area: enlaces;
 }
-
-/* Enlaces de todas las tarjetas del Dashboard */
 
 .dashboard-card > a {
     display: block;
