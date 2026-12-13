@@ -166,6 +166,103 @@ El módulo meteorológico incorpora un sistema de recuperación ante fallos de c
 
 Proyect Break 1 The Bridge
 
+# 🚀 JR Dashboard
+
+### Mi espacio personal | Project Break Fullstack — The Bridge
+
+Dashboard personal interactivo desarrollado con HTML5, CSS3 y JavaScript Vanilla, que integra diferentes herramientas de uso cotidiano en una única interfaz moderna, responsive y accesible.
+
+## 🌐 Demostración
+
+[Acceder a JR Dashboard](https://juananko-droid.github.io/project-break-dashboard/)
+
+## ✨ Funcionalidades
+
+- 🌤️ **Estación meteorológica:** temperatura, humedad, viento, precipitaciones, sensación térmica y previsión por horas.
+- 🕒 **Reloj digital:** hora y fecha actualizadas en tiempo real.
+- 🔐 **Generador de contraseñas:** generación criptográficamente segura y personalizable entre 12 y 50 caracteres.
+- 🔗 **Gestor de favoritos:** creación, eliminación y almacenamiento de enlaces.
+- 🖼️ **Fondos dinámicos:** personalización visual del entorno.
+- 📱 **Diseño responsive:** adaptación a móviles, tablets y ordenadores.
+- ♿ **Accesibilidad:** HTML semántico, atributos ARIA y navegación mediante teclado.
+
+## 🛠️ Tecnologías utilizadas
+
+- HTML5
+- CSS3
+- JavaScript ES6+
+- Flexbox y CSS Grid
+- LocalStorage
+- Fetch API
+- Web Crypto API
+- WeatherAPI
+- Cloudflare Workers
+- Git y GitHub
+- GitHub Pages
+- Visual Studio Code
+
+## 🔒 Seguridad
+
+La aplicación utiliza Cloudflare Workers como intermediario entre el frontend y WeatherAPI, evitando exponer la clave de la API meteorológica en el código público.
+
+El generador de contraseñas utiliza `crypto.getRandomValues()` en lugar de `Math.random()` y garantiza la presencia de los tipos de caracteres seleccionados.
+
+## ⚡ Gestión de errores
+
+El módulo meteorológico incorpora:
+
+- Tiempo máximo de espera de 8 segundos.
+- Cancelación de peticiones anteriores.
+- Almacenamiento local de datos por ciudad.
+- Recuperación de información guardada ante fallos de conexión.
+- Avisos visuales sobre el estado del servicio.
+
+## 📂 Instalación
+
+Clonar el repositorio:
+
+`git clone https://github.com/juananko-droid/project-break-dashboard.git`
+
+Abrir la carpeta del proyecto con Visual Studio Code y ejecutar la aplicación mediante un servidor local, como Live Server.
+
+## 🎓 Conocimientos adquiridos
+
+- Manipulación del DOM.
+- Gestión de eventos.
+- Programación asíncrona.
+- Promesas y async/await.
+- Consumo de APIs externas.
+- Persistencia de datos.
+- Arrays y objetos.
+- Desestructuración.
+- Gestión de errores.
+- Seguridad aplicada al frontend.
+- Diseño responsive y accesibilidad.
+- Control de versiones.
+- Refactorización de código.
+
+## 🚀 Futuras mejoras
+
+- Personalización de módulos.
+- Configuración de preferencias.
+- Incorporación de nuevas herramientas.
+- Optimización del rendimiento.
+- Conversión en aplicación web progresiva (PWA).
+
+## 👨‍💻 Autor
+
+**Juanan — JR Dashboard**
+
+Proyecto desarrollado durante el Bootcamp Fullstack de The Bridge.
+
+GitHub: [juananko-droid](https://github.com/juananko-droid)
+
+---
+
+**Aprender, desarrollar, mejorar y evolucionar.**
+
+
+
 
 ### Estados del servicio
 
@@ -178,3 +275,6 @@ Esta implementación mejora la experiencia de usuario y permite una degradación
 ### Pruebas
 
 Se ha comprobado el funcionamiento independiente de los módulos y la gestión de errores de conexión. Queda pendiente verificar la recuperación de datos meteorológicos reales cuando se restablezca el acceso a Cloudflare.
+
+
+© 2026 JR Dashboard
