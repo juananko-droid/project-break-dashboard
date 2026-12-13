@@ -1,5 +1,5 @@
 // Selección de elementos del DOM
-const formulario = document.getElementById("links-form");
+const formularioEnlaces = document.getElementById("links-form");
 const nombre = document.getElementById("link-name");
 const url = document.getElementById("link-url");
 const listaEnlaces = document.getElementById("links-list");
@@ -19,7 +19,7 @@ function formatearURL(urlTexto) {
 }
 
 // Evento para añadir un favorito
-formulario.addEventListener("submit", (e) => {
+formularioEnlaces.addEventListener("submit", (e) => {
   e.preventDefault();
 
   // 2. AQUÍ DENTRO: limpias el texto y le añades el https:// si le falta
@@ -33,7 +33,7 @@ formulario.addEventListener("submit", (e) => {
   favoritos.push(nuevoFavorito);
   guardarFavoritos();
   mostrarFavoritos();
-  formulario.reset();
+  formularioEnlaces.reset();
 });
 
 function mostrarFavoritos() {
