@@ -649,17 +649,21 @@ body.dashboard {
     grid-area: enlaces;
 }
 
-.card-tiempo > a {
+/* Enlaces de todas las tarjetas del Dashboard */
+
+.dashboard-card > a {
     display: block;
     margin-top: 25px;
     padding: 12px;
     text-align: center;
+    color: #38bdf8;
+    text-decoration: none;
     background-color: #1e293b;
     border-radius: 10px;
     transition: background-color 0.3s;
 }
 
-.card-tiempo > a:hover {
+.dashboard-card > a:hover {
     background-color: #334155;
 }
 
