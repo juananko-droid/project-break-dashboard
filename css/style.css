@@ -730,3 +730,15 @@ body.dashboard {
     color: #991b1b;
     border-left: 4px solid #ef4444;
 }
+
+/* ==========================================
+   ACCESIBILIDAD - NAVEGACIÓN POR TECLADO
+   ========================================== */
+
+.dashboard a:focus-visible,
+.dashboard button:focus-visible,
+.dashboard input:focus-visible,
+.dashboard [tabindex="0"]:focus-visible {
+    outline: 3px solid #38bdf8;
+    outline-offset: 4px;
+}

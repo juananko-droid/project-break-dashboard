@@ -1,192 +1,308 @@
+
 <!DOCTYPE html>
 <html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard</title>
 
-     <link rel="stylesheet" href="./css/style.css">
-     <script src="./js/fondos.js" defer></script>
-     <script src="./js/reloj.js" type="module"></script>
-     <script src="./js/tiempo.js" type="module"></script>
-     <script src="./js/password.js" type="module"></script>
-     <script src="./js/enlaces.js" type="module"></script>
-     <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="JR Dashboard: espacio personal con reloj digital, estación meteorológica, generador seguro de contraseñas y gestor de enlaces favoritos.">
+
+    <title>JR Dashboard | Mi espacio personal</title>
+
+    <link rel="stylesheet" href="./css/style.css">
+
+    <link rel="icon"
+          type="image/svg+xml"
+          href="./favicon.svg">
+
+    <script src="./js/fondos.js" defer></script>
+    <script src="./js/reloj.js" type="module"></script>
+    <script src="./js/tiempo.js" type="module"></script>
+    <script src="./js/password.js" type="module"></script>
+    <script src="./js/enlaces.js" type="module"></script>
 
 </head>
+
 <body class="dashboard">
+
+    <!-- CABECERA -->
 
     <header class="dashboard-header">
 
-    <h1>JR Dashboard</h1>
+        <h1>JR Dashboard</h1>
 
-    <p>Mi espacio personal</p>
+        <p>Mi espacio personal</p>
 
-</header>
+    </header>
 
-<main class="dashboard-grid">
+    <!-- CONTENIDO PRINCIPAL -->
 
-   
-        <section class="dashboard-card card-tiempo">
+    <main class="dashboard-grid">
 
-    <h2>🌤️ El tiempo</h2>
+        <!-- ESTACIÓN METEOROLÓGICA -->
 
-    <form id="tiempo-form">
-        <input type="text"
-               id="ciudad"
-               placeholder="Buscar ciudad"
-               required>
+        <section class="dashboard-card card-tiempo"
+                 aria-labelledby="titulo-tiempo">
 
-        <button type="submit">Buscar</button>
-    </form>
+            <h2 id="titulo-tiempo">
+                <span aria-hidden="true">🌤️</span>
+                El tiempo
+            </h2>
 
-    <p id="mensaje-tiempo" role="status"></p>
+            <form id="tiempo-form"
+                  aria-label="Buscar información meteorológica">
 
-    <div id="tiempo-resultado" hidden>
+                <input type="text"
+                       id="ciudad"
+                       placeholder="Buscar ciudad"
+                       aria-label="Ciudad"
+                       autocomplete="off"
+                       required>
 
-        <h3 id="nombre-ciudad"></h3>
+                <button type="submit">
+                    Buscar
+                </button>
 
-        <div id="icono-tiempo"></div>
+            </form>
 
-        <p id="temperatura"></p>
-        <p id="descripcion"></p>
+            <p id="mensaje-tiempo"
+               role="status"></p>
 
-        <div class="tiempo-detalles">
-            <p>💧 <span id="humedad"></span></p>
-            <p>💨 <span id="viento"></span></p>
-            <p>🌡️ <span id="sensacion"></span></p>
-            <p>🌧️ <span id="precipitaciones"></span></p>
-        </div>
+            <div id="tiempo-resultado" hidden>
 
-        <section class="prevision-container">
-            <h3>Previsión por horas</h3>
-            <div id="prevision-horas"></div>
+                <h3 id="nombre-ciudad"></h3>
+
+                <div id="icono-tiempo"></div>
+
+                <p id="temperatura"></p>
+                <p id="descripcion"></p>
+
+                <div class="tiempo-detalles">
+
+                    <p>
+                        <span role="img" aria-label="Humedad">💧</span>
+                        <span id="humedad"></span>
+                    </p>
+
+                    <p>
+                        <span role="img" aria-label="Viento">💨</span>
+                        <span id="viento"></span>
+                    </p>
+
+                    <p>
+                        <span role="img" aria-label="Sensación térmica">🌡️</span>
+                        <span id="sensacion"></span>
+                    </p>
+
+                    <p>
+                        <span role="img" aria-label="Precipitaciones">🌧️</span>
+                        <span id="precipitaciones"></span>
+                    </p>
+
+                </div>
+
+                <section class="prevision-container"
+                         aria-labelledby="titulo-prevision">
+
+                    <h3 id="titulo-prevision">
+                        Previsión por horas
+                    </h3>
+
+                    <div id="prevision-horas"
+                         tabindex="0"
+                         role="region"
+                         aria-label="Previsión meteorológica por horas">
+                    </div>
+
+                </section>
+
+            </div>
+
+            <a href="./tiempo.html" class="card-link">
+                Ver estación meteorológica
+            </a>
+
         </section>
-    </div>
 
-    <a href="./tiempo.html">Ver estación meteorológica</a>
+        <!-- RELOJ DIGITAL -->
 
+        <section class="dashboard-card card-reloj"
+                 aria-labelledby="titulo-reloj">
 
-</section>
+            <h2 id="titulo-reloj">
+                <span aria-hidden="true">🕒</span>
+                Reloj digital
+            </h2>
 
-<!-- RELOJ DIGITAL -->
+            <p id="reloj" role="timer">00:00:00</p>
 
-<section class="dashboard-card card-reloj">
+            <p id="fecha">00/00/0000</p>
 
-    <h2>🕒 Reloj digital</h2>
+            <p id="mensaje"></p>
 
-    <p id="reloj">00:00:00</p>
-    <p id="fecha">00/00/0000</p>
-    <p id="mensaje"></p>
+            <a href="./reloj.html" class="card-link">
+                Abrir reloj
+            </a>
 
-    <a href="./reloj.html">Abrir reloj</a>
+        </section>
 
-</section>
+        <!-- GENERADOR DE CONTRASEÑAS -->
 
-<!-- GENERADOR DE CONTRASEÑAS -->
+        <section class="dashboard-card card-password"
+                 aria-labelledby="titulo-password">
 
-<section class="dashboard-card card-password">
+            <h2 id="titulo-password">
+                <span aria-hidden="true">🔐</span>
+                Contraseñas
+            </h2>
 
+            <div class="password-contenedor">
 
-    <h2>🔐 Contraseñas</h2>
+                <label for="longitud">
+                    Longitud de la contraseña:
+                </label>
 
-    <div class="password-contenedor">
+                <input type="number"
+                       id="longitud"
+                       min="12"
+                       max="50"
+                       step="1"
+                       value="16">
 
-        <label for="longitud">Longitud de la contraseña:</label>
+                <div class="opciones"
+                     role="group"
+                     aria-label="Tipos de caracteres">
 
-        <input type="number"
-               id="longitud"
-               min="12"
-               max="50"
-               value="16">
+                    <label>
+                        <input type="checkbox"
+                               id="chkMayusculas"
+                               checked>
+                        Mayúsculas
+                    </label>
 
-        <div class="opciones">
+                    <label>
+                        <input type="checkbox"
+                               id="chkMinusculas"
+                               checked>
+                        Minúsculas
+                    </label>
 
-            <label>
-                <input type="checkbox" id="chkMayusculas" checked>
-                Mayúsculas
-            </label>
+                    <label>
+                        <input type="checkbox"
+                               id="chkNumeros"
+                               checked>
+                        Números
+                    </label>
 
-            <label>
-                <input type="checkbox" id="chkMinusculas" checked>
-                Minúsculas
-            </label>
+                    <label>
+                        <input type="checkbox"
+                               id="chkSimbolos"
+                               checked>
+                        Símbolos
+                    </label>
 
-            <label>
-                <input type="checkbox" id="chkNumeros" checked>
-                Números
-            </label>
+                </div>
 
-            <label>
-                <input type="checkbox" id="chkSimbolos" checked>
-                Símbolos
-            </label>
+                <button id="btnGenerator"
+                        type="button">
+                    Generar contraseña
+                </button>
 
-        </div>
+                <div class="resultado-grupo">
 
-        <button id="btnGenerator">
-            Generar contraseña
-        </button>
+                    <p id="resultado"
+                       tabindex="0">
+                    </p>
 
-        <div class="resultado-grupo">
+                    <button id="btnCopiar"
+                            type="button">
+                        Copiar
+                    </button>
 
-            <p id="resultado"></p>
+                </div>
 
-            <button id="btnCopiar" type="button">
-                Copiar
-            </button>
+            </div>
 
-        </div>
+            <a href="./password.html" class="card-link">
+                Abrir generador
+            </a>
 
-    </div>
+        </section>
 
-    <a href="./password.html">Abrir generador</a>
+        <!-- GESTOR DE ENLACES -->
 
-</section>
+        <section class="dashboard-card card-enlaces"
+                 aria-labelledby="titulo-enlaces">
 
-   <section class="dashboard-card card-enlaces">
+            <h2 id="titulo-enlaces">
+                <span aria-hidden="true">🔗</span>
+                Mis enlaces
+            </h2>
 
-    <h2>🔗 Mis enlaces</h2>
+            <div class="links-container">
 
-    <div class="links-container">
+                <form id="links-form"
+                      aria-label="Añadir enlace favorito">
 
-        <form id="links-form">
+                    <label for="link-name">
+                        Nombre
+                    </label>
 
-            <label for="link-name">Nombre</label>
+                    <input type="text"
+                           id="link-name"
+                           placeholder="Nombre del enlace"
+                           required>
 
-            <input type="text"
-                   id="link-name"
-                   placeholder="Nombre del enlace"
-                   required>
+                    <label for="link-url">
+                        Dirección URL
+                    </label>
 
-            <label for="link-url">Dirección URL</label>
+                    <input type="text"
+                           id="link-url"
+                           inputmode="url"
+                           placeholder="Ej. github.com"
+                           required>
 
-            <input type="text"
-                   id="link-url"
-                   placeholder="Ej. github.com"
-                   required>
+                    <button type="submit">
+                        Añadir favorito
+                    </button>
 
-            <button type="submit">
-                Añadir favorito
-            </button>
+                </form>
 
-        </form>
+                <h3 id="titulo-favoritos">
+                    Mis favoritos
+                </h3>
 
-        <h3>Mis favoritos</h3>
+                <ul id="links-list"
+                    aria-labelledby="titulo-favoritos">
+                </ul>
 
-        <ul id="links-list"></ul>
+            </div>
 
-    </div>
+            <a href="./enlaces.html" class="card-link">
+                Gestionar enlaces
+            </a>
 
-    <a href="./enlaces.html">Gestionar enlaces</a>
+        </section>
 
-</section>
+    </main>
 
-</main>
+    <!-- PIE DE PÁGINA -->
 
-<footer class="dashboard-footer">
-    <p>&copy; 2026 JR Dashboard | Project Break Fullstack to The Bridge</p>
-</footer>
-    
+    <footer class="dashboard-footer">
+
+        <p>
+            &copy; 2026 JR Dashboard |
+            Project Break Fullstack to The Bridge
+        </p>
+
+    </footer>
+
 </body>
+
 </html>
