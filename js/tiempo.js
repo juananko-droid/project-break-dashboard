@@ -48,6 +48,8 @@ async function obtenerTiempo(city) {
 
         const datos = await respuesta.json();
 
+        guardarTiempo(datos);
+
         console.log(datos);
 
         mostrarTiempo(datos);
@@ -55,13 +57,30 @@ async function obtenerTiempo(city) {
 
 mensaje.textContent = "";
 
-    } catch (error) {
+   } catch (error) {
 
-        mensaje.textContent = error.message;
+    const guardado = recuperarTiempo();
 
-        console.error(error);
+    if (guardado) {
 
+        mostrarTiempo(guardado.datos);
+        mostrarPrevision(guardado.datos);
+
+        const fecha = new Date(guardado.fecha);
+
+        mensaje.textContent =
+            `⚠️ Sin conexión. Mostrando últimos datos guardados:
+            ${fecha.toLocaleString("es-ES")}`;
+
+    } else {
+
+        mensaje.textContent =
+            "Servicio meteorológico no disponible y sin datos guardados.";
     }
+
+    console.warn("Error meteorológico:", error.message);
+}
+
 }
 
 // Mostrar los datos en el DOM
@@ -135,4 +154,30 @@ function mostrarPrevision(datos) {
         contenedor.appendChild(tarjeta);
 
     });
+}
+
+// Guardar los últimos datos meteorológicos
+function guardarTiempo(datos) {
+
+    const datosGuardados = {
+        fecha: new Date().toISOString(),
+        datos: datos
+    };
+
+    localStorage.setItem(
+        "ultimoTiempo",
+        JSON.stringify(datosGuardados)
+    );
+}
+
+// Recuperar los últimos datos meteorológicos
+function recuperarTiempo() {
+
+    const datosGuardados = localStorage.getItem("ultimoTiempo");
+
+    if (!datosGuardados) {
+        return null;
+    }
+
+    return JSON.parse(datosGuardados);
 }
