@@ -1,5 +1,5 @@
 // Selección de elementos del DOM
-const formulario = document.getElementById("tiempo-form");
+const formularioTiempo = document.getElementById("tiempo-form");
 const ciudad = document.getElementById("ciudad");
 const mensaje = document.getElementById("mensaje-tiempo");
 const resultado = document.getElementById("tiempo-resultado");
@@ -14,7 +14,7 @@ const sensacion = document.getElementById("sensacion");
 const precipitaciones = document.getElementById("precipitaciones");
 
 // Evento de búsqueda
-formulario.addEventListener("submit", (e) => {
+formularioTiempo.addEventListener("submit", (e) => {
 
     e.preventDefault();
 
