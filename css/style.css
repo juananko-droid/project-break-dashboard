@@ -708,3 +708,31 @@ body.dashboard {
         text-align: center;
     }
 }
+
+/* ESTADOS DEL SERVICIO METEOROLÓGICO */
+
+.aviso-tiempo {
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.tiempo-actualizado {
+    background-color: #dcfce7;
+    color: #166534;
+    border-left: 4px solid #22c55e;
+}
+
+.tiempo-desactualizado {
+    background-color: #fef3c7;
+    color: #92400e;
+    border-left: 4px solid #f59e0b;
+}
+
+.tiempo-error {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border-left: 4px solid #ef4444;
+}

@@ -1,5 +1,9 @@
-// Selección de elementos del DOM
-const formularioTiempo = document.getElementById("tiempo-form");
+
+// ==========================================
+// 1. SELECCIÓN DE ELEMENTOS DEL DOM
+// ==========================================
+
+const formulario = document.getElementById("tiempo-form");
 const ciudad = document.getElementById("ciudad");
 const mensaje = document.getElementById("mensaje-tiempo");
 const resultado = document.getElementById("tiempo-resultado");
@@ -13,26 +17,45 @@ const viento = document.getElementById("viento");
 const sensacion = document.getElementById("sensacion");
 const precipitaciones = document.getElementById("precipitaciones");
 
-// Evento de búsqueda
-formularioTiempo.addEventListener("submit", (e) => {
+
+// ==========================================
+// 2. EVENTO DE BÚSQUEDA
+// ==========================================
+
+formulario.addEventListener("submit", (e) => {
 
     e.preventDefault();
 
     const ciudadBuscada = ciudad.value.trim();
 
     if (!ciudadBuscada) {
-        mensaje.textContent = "Introduce una ciudad";
+
+        mostrarAvisoTiempo(
+            "Introduce una ciudad",
+            "error"
+        );
+
         return;
     }
 
     obtenerTiempo(ciudadBuscada);
-
 });
 
-// Petición a WeatherAPI
+
+// ==========================================
+// 3. PETICIÓN A CLOUDFLARE WORKERS
+// ==========================================
+
 async function obtenerTiempo(city) {
 
     resultado.hidden = true;
+
+    mensaje.classList.remove(
+        "aviso-tiempo",
+        "tiempo-actualizado",
+        "tiempo-desactualizado",
+        "tiempo-error"
+    );
 
     mensaje.textContent = `Buscando el tiempo en ${city}...`;
 
@@ -40,54 +63,80 @@ async function obtenerTiempo(city) {
 
     try {
 
-        const respuesta = await fetch(url);
+        // Tiempo máximo de espera: 8 segundos
+        const respuesta = await fetch(url, {
+            signal: AbortSignal.timeout(8000)
+        });
 
         if (!respuesta.ok) {
-            throw new Error("No se pudo consultar el tiempo");
+            throw new Error(
+                `Error meteorológico: ${respuesta.status}`
+            );
         }
 
         const datos = await respuesta.json();
 
-        guardarTiempo(datos);
-
-        console.log(datos);
-
+        // Mostrar datos meteorológicos
         mostrarTiempo(datos);
         mostrarPrevision(datos);
 
-mensaje.textContent = "";
+        // Guardar datos en localStorage
+        guardarTiempo(datos);
 
-   } catch (error) {
+        mostrarAvisoTiempo(
+            "✓ Datos meteorológicos actualizados",
+            "actualizado"
+        );
 
-    const guardado = recuperarTiempo();
+    } catch (error) {
 
-    if (guardado) {
+        // Recuperar la última consulta guardada
+        const guardado = recuperarTiempo();
 
-        mostrarTiempo(guardado.datos);
-        mostrarPrevision(guardado.datos);
+        if (guardado) {
 
-        const fecha = new Date(guardado.fecha);
+            mostrarTiempo(guardado.datos);
+            mostrarPrevision(guardado.datos);
 
-        mensaje.textContent =
-            `⚠️ Sin conexión. Mostrando últimos datos guardados:
-            ${fecha.toLocaleString("es-ES")}`;
+            const fecha = new Date(guardado.fecha);
 
-    } else {
+            mostrarAvisoTiempo(
+                `⚠️ No se pudo consultar ${city}.
+                Mostrando datos guardados de ${guardado.datos.location.name}.
+                Última consulta: ${fecha.toLocaleString("es-ES")}`,
+                "desactualizado"
+            );
 
-        mensaje.textContent =
-            "Servicio meteorológico no disponible y sin datos guardados.";
+        } else {
+
+            mostrarAvisoTiempo(
+                "Servicio meteorológico no disponibl Si nos visitas desde España en horario de futbol, puede ser un corte de La Liga .",
+                "error"
+            );
+        }
+
+        if (error.name === "TimeoutError") {
+
+            console.warn(
+                "Cloudflare no responde en 8 segundos"
+            );
+
+        } else {
+
+            console.warn(
+                "Error meteorológico:",
+                error.message
+            );
+        }
     }
-
-    console.warn("Error meteorológico:", error.message);
 }
 
-}
 
-// Mostrar los datos en el DOM
-
+// ==========================================
+// 4. MOSTRAR DATOS METEOROLÓGICOS
+// ==========================================
 
 function mostrarTiempo(datos) {
-
 
     nombreCiudad.textContent =
         `${datos.location.name}, ${datos.location.country}`;
@@ -114,17 +163,21 @@ function mostrarTiempo(datos) {
     const icono = document.createElement("img");
 
     icono.src = `https:${datos.current.condition.icon}`;
+
     icono.alt = datos.current.condition.text;
 
     iconoTiempo.innerHTML = "";
+
     iconoTiempo.appendChild(icono);
 
     // Mostrar el resultado
     resultado.hidden = false;
 }
 
-// Mostrar una ciudad al cargar la página
-obtenerTiempo("Coslada");
+
+// ==========================================
+// 5. PREVISIÓN METEOROLÓGICA POR HORAS
+// ==========================================
 
 function mostrarPrevision(datos) {
 
@@ -152,11 +205,14 @@ function mostrarPrevision(datos) {
         `;
 
         contenedor.appendChild(tarjeta);
-
     });
 }
 
-// Guardar los últimos datos meteorológicos
+
+// ==========================================
+// 6. GUARDAR DATOS EN LOCALSTORAGE
+// ==========================================
+
 function guardarTiempo(datos) {
 
     const datosGuardados = {
@@ -164,20 +220,68 @@ function guardarTiempo(datos) {
         datos: datos
     };
 
-    localStorage.setItem(
-        "ultimoTiempo",
-        JSON.stringify(datosGuardados)
-    );
+    try {
+
+        localStorage.setItem(
+            "ultimoTiempo",
+            JSON.stringify(datosGuardados)
+        );
+
+    } catch (error) {
+
+        console.warn(
+            "No se pudieron guardar los datos:",
+            error.message
+        );
+    }
 }
 
-// Recuperar los últimos datos meteorológicos
+
+// ==========================================
+// 7. RECUPERAR DATOS DE LOCALSTORAGE
+// ==========================================
+
 function recuperarTiempo() {
 
-    const datosGuardados = localStorage.getItem("ultimoTiempo");
+    try {
 
-    if (!datosGuardados) {
+        const datosGuardados =
+            localStorage.getItem("ultimoTiempo");
+
+        if (!datosGuardados) {
+            return null;
+        }
+
+        return JSON.parse(datosGuardados);
+
+    } catch (error) {
+
+        console.warn(
+            "No se pudieron recuperar los datos:",
+            error.message
+        );
+
         return null;
     }
-
-    return JSON.parse(datosGuardados);
 }
+
+
+// ==========================================
+// 8. GESTIONAR AVISOS VISUALES
+// ==========================================
+
+function mostrarAvisoTiempo(texto, estado) {
+
+    mensaje.className = "aviso-tiempo";
+
+    mensaje.classList.add(`tiempo-${estado}`);
+
+    mensaje.textContent = texto;
+}
+
+
+// ==========================================
+// 9. CIUDAD PREDETERMINADA
+// ==========================================
+
+obtenerTiempo("Coslada");

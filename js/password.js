@@ -1,8 +1,10 @@
+
 const mayusculas = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const minusculas = "abcdefghijklmnopqrstuvwxyz";
 const numeros = "0123456789";
 const simbolos = "!@#$%^&*()_+[]{}|;:,.<>?";
 
+// Selección de elementos del DOM
 const inputLongitud = document.getElementById("longitud");
 const chkMayusculas = document.getElementById("chkMayusculas");
 const chkMinusculas = document.getElementById("chkMinusculas");
@@ -10,57 +12,112 @@ const chkNumeros = document.getElementById("chkNumeros");
 const chkSimbolos = document.getElementById("chkSimbolos");
 const btnGenerator = document.getElementById("btnGenerator");
 const resultado = document.getElementById("resultado");
+const btnCopiar = document.getElementById("btnCopiar");
 
+// Generar contraseña
 btnGenerator.addEventListener("click", () => {
-    const longitud = parseInt(inputLongitud.value);
-    let caracteresDisponibles = "";
 
-    // Sumar solo los grupos marcados
-    if (chkMayusculas.checked) caracteresDisponibles += mayusculas;
-    if (chkMinusculas.checked) caracteresDisponibles += minusculas;
-    if (chkNumeros.checked) caracteresDisponibles += numeros;
-    if (chkSimbolos.checked) caracteresDisponibles += simbolos;
+    const longitud = Number(inputLongitud.value);
+    const gruposSeleccionados = [];
 
-    // Validar que haya al menos una opción marcada
+    // Añadir los grupos seleccionados
+    if (chkMayusculas.checked) gruposSeleccionados.push(mayusculas);
+    if (chkMinusculas.checked) gruposSeleccionados.push(minusculas);
+    if (chkNumeros.checked) gruposSeleccionados.push(numeros);
+    if (chkSimbolos.checked) gruposSeleccionados.push(simbolos);
+
+    const caracteresDisponibles = gruposSeleccionados.join("");
+
+    // Validar que haya alguna opción marcada
     if (caracteresDisponibles === "") {
         resultado.textContent = "Selecciona al menos un tipo de carácter.";
         return;
     }
 
     // Validar longitud
-    if (longitud < 12 || longitud > 50 || isNaN(longitud)) {
+    if (!Number.isInteger(longitud) || longitud < 12 || longitud > 50) {
         resultado.textContent = "Por favor, elige una longitud entre 12 y 50.";
         return;
     }
 
-    let password = "";
-    for (let i = 0; i < longitud; i++) {
-        const indiceAleatorio = Math.floor(Math.random() * caracteresDisponibles.length);
-        password += caracteresDisponibles[indiceAleatorio];
+    const password = [];
+
+    // Garantizar un carácter de cada grupo seleccionado
+    gruposSeleccionados.forEach(grupo => {
+
+        const indice = obtenerIndiceSeguro(grupo.length);
+
+        password.push(grupo[indice]);
+    });
+
+    // Completar la longitud de la contraseña
+    while (password.length < longitud) {
+
+        const indice = obtenerIndiceSeguro(
+            caracteresDisponibles.length
+        );
+
+        password.push(caracteresDisponibles[indice]);
     }
 
-    resultado.textContent = password;
+    // Mezclar los caracteres de forma segura
+    for (let i = password.length - 1; i > 0; i--) {
+
+        const j = obtenerIndiceSeguro(i + 1);
+
+        [password[i], password[j]] = [password[j], password[i]];
+    }
+
+    // Mostrar la contraseña
+    resultado.textContent = password.join("");
+
 });
 
-const btnCopiar = document.getElementById("btnCopiar");
+// Copiar contraseña al portapapeles
+btnCopiar.addEventListener("click", async () => {
 
-btnCopiar.addEventListener("click", () => {
     const texto = resultado.textContent;
 
-    // Evitar copiar si aún no hay contraseña o si hay un mensaje de error
-    if (!texto || texto.startsWith("Selecciona") || texto.startsWith("Por favor")) {
+    // Evitar copiar mensajes de error
+    if (
+        !texto ||
+        texto.startsWith("Selecciona") ||
+        texto.startsWith("Por favor")
+    ) {
         return;
     }
 
-    // Copiar al portapapeles y dar confirmación visual
-    navigator.clipboard.writeText(texto).then(() => {
+    try {
+
+        await navigator.clipboard.writeText(texto);
+
         btnCopiar.textContent = "¡Copiado!";
         btnCopiar.classList.add("copiado");
 
-        // Restaurar el botón tras 2 segundos
         setTimeout(() => {
             btnCopiar.textContent = "Copiar";
             btnCopiar.classList.remove("copiado");
         }, 2000);
-    });
+
+    } catch (error) {
+
+        console.error("Error al copiar:", error);
+    }
+
 });
+
+// Generar un índice aleatorio criptográficamente seguro
+function obtenerIndiceSeguro(max) {
+
+    const array = new Uint32Array(1);
+
+    const limite = 2 ** 32 - (2 ** 32 % max);
+
+    do {
+
+        crypto.getRandomValues(array);
+
+    } while (array[0] >= limite);
+
+    return array[0] % max;
+}

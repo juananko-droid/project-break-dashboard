@@ -148,3 +148,33 @@ _____________________________________________
 - Línea que se escribe, programa que se prueba. console.log() para todo. Es más fácil solucionar paso a paso que hacer ingeniería inversa.
 - Las rutas que se escriben para las imagens que hagamos dentro de nuestros JS, cuando renderizan es probable que de error cuando esté subida a `github pages`. Revisa tus rutas relativas `./` o `../`
 - Usa internet para buscar soluciones. No las copies, entiendelás y hazlas tuyas.
+
+
+## 🛡️ Tolerancia a fallos y persistencia de datos
+
+El módulo meteorológico incorpora un sistema de recuperación ante fallos de conectividad.
+
+### Funcionalidades implementadas
+
+- Tiempo máximo de espera de 8 segundos mediante `AbortSignal.timeout()`.
+- Almacenamiento de la última consulta en `localStorage`.
+- Recuperación automática de los datos almacenados cuando falla la API.
+- Identificación de la ciudad y fecha de la última consulta.
+- Avisos visuales según el estado del servicio.
+- Gestión de errores mediante `try/catch`.
+- Funcionamiento independiente del resto de módulos del Dashboard.
+
+Proyect Break 1 The Bridge
+
+
+### Estados del servicio
+
+- 🟢 Verde: datos meteorológicos actualizados.
+- 🟠 Amarillo: datos recuperados del almacenamiento local.
+- 🔴 Rojo: servicio no disponible y sin datos almacenados.
+
+Esta implementación mejora la experiencia de usuario y permite una degradación controlada de la aplicación ante fallos de servicios externos.
+
+### Pruebas
+
+Se ha comprobado el funcionamiento independiente de los módulos y la gestión de errores de conexión. Queda pendiente verificar la recuperación de datos meteorológicos reales cuando se restablezca el acceso a Cloudflare.
