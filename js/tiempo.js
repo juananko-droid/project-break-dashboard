@@ -1,6 +1,8 @@
 (() => {
     "use strict";
 
+    console.log("JR Dashboard - Tiempo.js versión 3.0");
+
     // 1. Selección de elementos del DOM
     const formulario = document.getElementById("tiempo-form");
     const ciudad = document.getElementById("ciudad");
