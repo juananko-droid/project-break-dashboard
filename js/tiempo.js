@@ -1,7 +1,7 @@
 (() => {
     "use strict";
 
-    console.log("JR Dashboard - Tiempo.js versión 3.0");
+    console.log("JR Dashboard - Tiempo.js versión 3.1");
 
     // 1. Selección de elementos del DOM
     const formulario = document.getElementById("tiempo-form");
@@ -96,6 +96,9 @@ try {
 
     // Convertir la respuesta a JSON
     const datos = await respuesta.json();
+
+    console.log("Estado HTTP:", respuesta.status);
+    console.log("Datos recibidos:", datos);
 
     // Comprobar si la consulta sigue activa
     if (consultaActual !== controlador) return;
