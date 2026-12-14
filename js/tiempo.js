@@ -22,10 +22,30 @@
         iconoTiempo, temperatura, descripcion, humedad, viento, sensacion,
         precipitaciones, contenedorHoras];
 
-    if (elementos.some(elemento => !elemento)) {
-        console.warn("Faltan elementos HTML del módulo meteorológico.");
-        return;
-    }
+   const idsNecesarios = [
+    "tiempo-form",
+    "ciudad",
+    "mensaje-tiempo",
+    "tiempo-resultado",
+    "nombre-ciudad",
+    "icono-tiempo",
+    "temperatura",
+    "descripcion",
+    "humedad",
+    "viento",
+    "sensacion",
+    "precipitaciones",
+    "prevision-horas"
+];
+
+const faltantes = idsNecesarios.filter(
+    id => !document.getElementById(id)
+);
+
+if (faltantes.length > 0) {
+    console.error("Faltan elementos HTML:", faltantes);
+    return;
+}
 
     const URL_WORKER = "https://snowy-limit-cf22.juananko.workers.dev/";
     const TIEMPO_MAXIMO = 8000;
