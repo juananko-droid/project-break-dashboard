@@ -166,115 +166,234 @@ El módulo meteorológico incorpora un sistema de recuperación ante fallos de c
 
 Proyect Break 1 The Bridge
 
-# 🚀 JR Dashboard
+# 🚀 JR Dashboard | Mi espacio personal
 
-### Mi espacio personal | Project Break Fullstack — The Bridge
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![Cloudflare](https://img.shields.io/badge/Cloudflare-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)
+![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-222222?style=for-the-badge&logo=github&logoColor=white)
 
-Dashboard personal interactivo desarrollado con HTML5, CSS3 y JavaScript Vanilla, que integra diferentes herramientas de uso cotidiano en una única interfaz moderna, responsive y accesible.
+## 📖 Descripción
 
-## 🌐 Demostración
+JR Dashboard es una aplicación web que reúne diferentes herramientas de uso cotidiano en un único espacio personal, con una interfaz moderna, intuitiva y adaptable a diferentes dispositivos.
+
+Este proyecto ha sido desarrollado como parte del Project Break del Bootcamp Full Stack Development de The Bridge, aplicando los conocimientos adquiridos durante la formación.
+
+## 🌐 Demo en directo
 
 [Acceder a JR Dashboard](https://juananko-droid.github.io/project-break-dashboard/)
 
 ## ✨ Funcionalidades
 
-- 🌤️ **Estación meteorológica:** temperatura, humedad, viento, precipitaciones, sensación térmica y previsión por horas.
-- 🕒 **Reloj digital:** hora y fecha actualizadas en tiempo real.
-- 🔐 **Generador de contraseñas:** generación criptográficamente segura y personalizable entre 12 y 50 caracteres.
-- 🔗 **Gestor de favoritos:** creación, eliminación y almacenamiento de enlaces.
-- 🖼️ **Fondos dinámicos:** personalización visual del entorno.
-- 📱 **Diseño responsive:** adaptación a móviles, tablets y ordenadores.
-- ♿ **Accesibilidad:** HTML semántico, atributos ARIA y navegación mediante teclado.
+### 🕒 Reloj digital
+
+- Visualización de la hora en tiempo real.
+- Actualización automática cada segundo.
+- Fecha actual.
+- Mensajes personalizados según la franja horaria.
+
+### 🖼️ Fondos dinámicos
+
+- Selección aleatoria de imágenes.
+- Cambio automático cada 15 segundos.
+- Personalización visual del Dashboard.
+
+### 🌤️ Estación meteorológica
+
+- Búsqueda meteorológica por ciudad.
+- Consulta automática inicial de Coslada.
+- Temperatura actual.
+- Humedad.
+- Velocidad del viento.
+- Sensación térmica.
+- Precipitaciones.
+- Previsión meteorológica por horas.
+- Gestión de errores y ciudades no encontradas.
+- Cancelación de peticiones anteriores.
+- Control del tiempo máximo de respuesta.
+- Recuperación de datos guardados cuando el servicio no está disponible.
+
+### 🔐 Generador de contraseñas
+
+- Longitud configurable entre 12 y 50 caracteres.
+- Selección de mayúsculas, minúsculas, números y símbolos.
+- Generación mediante `crypto.getRandomValues()`.
+- Mezcla de caracteres mediante el algoritmo Fisher-Yates.
+- Validación de opciones seleccionadas.
+- Copia al portapapeles.
+- Las contraseñas no se almacenan de forma persistente.
+
+### 🔗 Gestor de enlaces favoritos
+
+- Creación de enlaces personalizados.
+- Validación y formateo de URL.
+- Eliminación de favoritos.
+- Persistencia mediante LocalStorage.
+- Apertura de enlaces en nuevas pestañas.
+- Recuperación de favoritos al recargar la página.
 
 ## 🛠️ Tecnologías utilizadas
 
-- HTML5
-- CSS3
-- JavaScript ES6+
-- Flexbox y CSS Grid
-- LocalStorage
-- Fetch API
-- Web Crypto API
-- WeatherAPI
-- Cloudflare Workers
-- Git y GitHub
-- GitHub Pages
-- Visual Studio Code
+| Tecnología | Utilización |
+|---|---|
+| HTML5 | Estructura semántica y accesibilidad |
+| CSS3 | Diseño, animaciones y estilos |
+| CSS Grid | Distribución del Dashboard |
+| Flexbox | Organización de componentes |
+| JavaScript ES6+ | Lógica y funcionalidades |
+| DOM | Manipulación dinámica de elementos |
+| LocalStorage | Persistencia de datos |
+| Fetch API | Peticiones HTTP |
+| WeatherAPI | Información meteorológica |
+| Cloudflare Workers | Intermediario para las consultas meteorológicas |
+| Web Crypto API | Generación segura de valores aleatorios |
+| Clipboard API | Copia de contraseñas |
+| Git | Control de versiones |
+| GitHub Pages | Publicación del proyecto |
 
-## 🔒 Seguridad
+## 📂 Estructura principal del proyecto
 
-La aplicación utiliza Cloudflare Workers como intermediario entre el frontend y WeatherAPI, evitando exponer la clave de la API meteorológica en el código público.
+```text
+project-break-dashboard/
+│
+├── index.html
+├── reloj.html
+├── tiempo.html
+├── password.html
+├── enlaces.html
+├── favicon.svg
+├── README.md
+│
+├── css/
+│   └── style.css
+│
+├── js/
+│   ├── fondos.js
+│   ├── reloj.js
+│   ├── tiempo.js
+│   ├── password.js
+│   └── enlaces.js
+│
+└── assets/
+    └── img/
+        ├── fondo1.jpg
+        ├── fondo2.jpg
+        ├── ...
+        └── fondo10.jpg
+```
 
-El generador de contraseñas utiliza `crypto.getRandomValues()` en lugar de `Math.random()` y garantiza la presencia de los tipos de caracteres seleccionados.
+## 🔒 Seguridad y arquitectura
 
-## ⚡ Gestión de errores
+Para evitar la exposición de la clave de WeatherAPI en el código del navegador, el proyecto utiliza Cloudflare Workers como intermediario entre el frontend y el servicio meteorológico.
 
-El módulo meteorológico incorpora:
+```mermaid
+flowchart TD
+    A[JR Dashboard] -->|Petición HTTPS| B[Cloudflare Workers]
+    B -->|Petición autenticada| C[WeatherAPI]
+    C -->|Datos meteorológicos| B
+    B -->|Respuesta JSON| A
+    A --> D[Mostrar información]
+    A --> E[LocalStorage]
+```
 
-- Tiempo máximo de espera de 8 segundos.
-- Cancelación de peticiones anteriores.
-- Almacenamiento local de datos por ciudad.
-- Recuperación de información guardada ante fallos de conexión.
-- Avisos visuales sobre el estado del servicio.
+Medidas de seguridad implementadas:
 
-## 📂 Instalación
+- Separación de las credenciales del código frontend.
+- Generación criptográfica de contraseñas.
+- Validación de datos recibidos de la API.
+- Validación de enlaces externos.
+- Uso de `noopener noreferrer`.
+- Gestión de excepciones mediante `try...catch`.
+- Encapsulación de variables JavaScript.
+
+## 📱 Diseño responsive
+
+La aplicación está diseñada para adaptarse a diferentes tamaños de pantalla:
+
+- Ordenadores de escritorio.
+- Portátiles.
+- Tablets.
+- Dispositivos móviles.
+
+Se han utilizado CSS Grid, Flexbox y Media Queries para adaptar la distribución de los componentes.
+
+También se han incorporado elementos de accesibilidad, navegación por teclado, etiquetas semánticas y atributos ARIA.
+
+## ⚙️ Instalación y ejecución local
 
 Clonar el repositorio:
 
-`git clone https://github.com/juananko-droid/project-break-dashboard.git`
+```bash
+git clone https://github.com/juananko-droid/project-break-dashboard.git
+```
 
-Abrir la carpeta del proyecto con Visual Studio Code y ejecutar la aplicación mediante un servidor local, como Live Server.
+Acceder al directorio:
 
-## 🎓 Conocimientos adquiridos
+```bash
+cd project-break-dashboard
+```
 
+Abrir el proyecto con Visual Studio Code:
+
+```bash
+code .
+```
+
+Ejecutar mediante la extensión Live Server o cualquier servidor HTTP local.
+
+El frontend no requiere instalar dependencias mediante npm.
+
+Para configurar un servicio meteorológico independiente, será necesario disponer de una cuenta en WeatherAPI y configurar un Cloudflare Worker con su correspondiente clave privada.
+
+## 🧠 Conocimientos adquiridos
+
+Durante el desarrollo de este proyecto he puesto en práctica:
+
+- HTML semántico.
+- Diseño responsive.
 - Manipulación del DOM.
 - Gestión de eventos.
+- Funciones y arrays.
+- Desestructuración.
 - Programación asíncrona.
 - Promesas y async/await.
 - Consumo de APIs externas.
-- Persistencia de datos.
-- Arrays y objetos.
-- Desestructuración.
 - Gestión de errores.
-- Seguridad aplicada al frontend.
-- Diseño responsive y accesibilidad.
-- Control de versiones.
-- Refactorización de código.
+- Persistencia de información mediante LocalStorage.
+- Seguridad de credenciales.
+- Generación criptográfica de valores aleatorios.
+- Organización modular del código.
+- Control de versiones con Git.
+- Despliegue de aplicaciones web.
 
-## 🚀 Futuras mejoras
+## 🔮 Posibles mejoras futuras
 
-- Personalización de módulos.
-- Configuración de preferencias.
-- Incorporación de nuevas herramientas.
-- Optimización del rendimiento.
-- Conversión en aplicación web progresiva (PWA).
+- Geolocalización automática.
+- Personalización de preferencias.
+- Gestión de tareas personales.
+- Nuevos módulos y herramientas.
+- Ampliación de las funcionalidades meteorológicas.
 
 ## 👨‍💻 Autor
 
 **Juanan — JR Dashboard**
 
-Proyecto desarrollado durante el Bootcamp Fullstack de The Bridge.
+Estudiante de Full Stack Development en The Bridge.
 
-GitHub: [juananko-droid](https://github.com/juananko-droid)
+[Perfil de GitHub](https://github.com/juananko-droid)
+
+## 🎓 Proyecto académico
+
+Project Break — Bootcamp Full Stack Development.
+
+The Bridge | 2026
 
 ---
 
-**Aprender, desarrollar, mejorar y evolucionar.**
+**JR Dashboard — Tu espacio, tu tiempo, tus herramientas.**
 
 
+## 📸 Vista previa
 
-
-### Estados del servicio
-
-- 🟢 Verde: datos meteorológicos actualizados.
-- 🟠 Amarillo: datos recuperados del almacenamiento local.
-- 🔴 Rojo: servicio no disponible y sin datos almacenados.
-
-Esta implementación mejora la experiencia de usuario y permite una degradación controlada de la aplicación ante fallos de servicios externos.
-
-### Pruebas
-
-Se ha comprobado el funcionamiento independiente de los módulos y la gestión de errores de conexión. Queda pendiente verificar la recuperación de datos meteorológicos reales cuando se restablezca el acceso a Cloudflare.
-
-
-© 2026 JR Dashboard
+![Vista previa de JR Dashboard](./assets/img/dashboard-preview.png)

@@ -95,30 +95,26 @@ try {
     });
 
     // Convertir la respuesta a JSON
-    const datos = await respuesta.json();
-
-    console.log("Estado HTTP:", respuesta.status);
-    console.log("Datos recibidos:", datos);
+    const datos = await respuesta.json().catch(() => null);
 
     // Comprobar si la consulta sigue activa
     if (consultaActual !== controlador) return;
 
-    // Error 1006: ciudad no encontrada
-// Error 400 o ciudad no encontrada
-    
-if (respuesta.status === 400 || datos?.error?.code === 1006) {
+    // Error 400 o ciudad no encontrada
+    if (respuesta.status === 400 || datos?.error?.code === 1006) {
 
-    resultado.hidden = true;
+        resultado.hidden = true;
 
-    mostrarAvisoTiempo(
-        `⚠️ No se ha podido encontrar "${city}". Comprueba el nombre de la ciudad e inténtalo de nuevo.`,
-        "error"
-    );
+        mostrarAvisoTiempo(
+            `⚠️ No se ha podido encontrar "${city}". Comprueba el nombre de la ciudad e inténtalo de nuevo.`,
+            "error"
+        );
 
-    return;
-}
+        return;
+    }
+
     // Comprobar otros errores del servidor
-    if (!respuesta.ok || datos?.error) {
+    if (!respuesta.ok || datos?.error || !datos) {
         throw new Error(
             `Error meteorológico: ${respuesta.status}`
         );
@@ -154,10 +150,10 @@ if (respuesta.status === 400 || datos?.error?.code === 1006) {
                 );
             } else {
                 resultado.hidden = true;
-                mostrarAvisoTiempo(
-                    "Servicio meteorológico no disponible. Puede deberse a una incidencia de conexión. En España, durante algunos partidos de fútbol, también pueden producirse bloqueos de red. Inténtalo más tarde.",
-                    "error"
-                );
+               mostrarAvisoTiempo(
+    "⚠️ Servicio meteorológico temporalmente no disponible. Comprueba tu conexión e inténtalo de nuevo más tarde.",
+    "error"
+);
             }
 
             console.warn(agotado ? "Cloudflare no responde en 8 segundos" : "Error meteorológico:", error.message);

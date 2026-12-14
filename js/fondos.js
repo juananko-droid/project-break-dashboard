@@ -1,3 +1,4 @@
+// 1. Array de imágenes disponibles
 const imagenes = [
     "./assets/img/fondo1.jpg",
     "./assets/img/fondo2.jpg",
@@ -11,17 +12,27 @@ const imagenes = [
     "./assets/img/fondo10.jpg"
 ];
 
-console.log(imagenes);
+// 2. Guardar el índice del último fondo
+let ultimoIndice = -1;
 
+// 3. Función para cambiar el fondo
 function cambiarFondo() {
 
-    const indice = Math.floor(Math.random() * imagenes.length);
+    let indice;
+
+    // Evitar repetir la misma imagen
+    do {
+        indice = Math.floor(Math.random() * imagenes.length);
+    } while (indice === ultimoIndice);
 
     document.body.style.backgroundImage =
         `url('${imagenes[indice]}')`;
 
+    ultimoIndice = indice;
 }
 
+// 4. Mostrar un fondo al cargar la página
 cambiarFondo();
 
+// 5. Cambiar el fondo cada 15 segundos
 setInterval(cambiarFondo, 15000);
