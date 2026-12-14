@@ -68,10 +68,7 @@
         }, TIEMPO_MAXIMO);
 
         try {
-            const respuesta = await fetch(url, { signal: controlador.signal });
-            if (!respuesta.ok) {
-                throw new Error(`Error meteorológico: ${respuesta.status}`);
-            }
+            const respuesta 
 
             const datos = await respuesta.json();
             if (consultaActual !== controlador) return;
