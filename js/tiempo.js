@@ -67,19 +67,53 @@
             controlador.abort();
         }, TIEMPO_MAXIMO);
 
-        try {
-            const respuesta 
+        
+try {
+    // Realizar la petición a Cloudflare
+    const respuesta = await fetch(url, {
+        signal: controlador.signal
+    });
 
-            const datos = await respuesta.json();
-            if (consultaActual !== controlador) return;
-            if (!datosValidos(datos)) {
-                throw new Error("Respuesta meteorológica incompleta");
-            }
+    // Convertir la respuesta a JSON
+    const datos = await respuesta.json();
 
-            mostrarTiempo(datos);
-            mostrarPrevision(datos);
-            guardarTiempo(city, datos);
-            mostrarAvisoTiempo("✓ Datos meteorológicos actualizados", "actualizado");
+    // Comprobar si la consulta sigue activa
+    if (consultaActual !== controlador) return;
+
+    // Error 1006: ciudad no encontrada
+    if (datos?.error?.code === 1006) {
+
+        resultado.hidden = true;
+
+        mostrarAvisoTiempo(
+            `❌ Ciudad "${city}" no encontrada. Comprueba que esté escrita correctamente.`,
+            "error"
+        );
+
+        return;
+    }
+
+    // Comprobar otros errores del servidor
+    if (!respuesta.ok || datos?.error) {
+        throw new Error(
+            `Error meteorológico: ${respuesta.status}`
+        );
+    }
+
+    // Validar los datos recibidos
+    if (!datosValidos(datos)) {
+        throw new Error("Respuesta meteorológica incompleta");
+    }
+
+    // Mostrar y guardar los datos
+    mostrarTiempo(datos);
+    mostrarPrevision(datos);
+    guardarTiempo(city, datos);
+
+    mostrarAvisoTiempo(
+        "✓ Datos meteorológicos actualizados",
+        "actualizado"
+    );
 
         } catch (error) {
             // Una consulta cancelada por otra búsqueda no debe modificar el DOM.
