@@ -104,18 +104,19 @@ try {
     if (consultaActual !== controlador) return;
 
     // Error 1006: ciudad no encontrada
-    if (datos?.error?.code === 1006) {
+// Error 400 o ciudad no encontrada
+    
+if (respuesta.status === 400 || datos?.error?.code === 1006) {
 
-        resultado.hidden = true;
+    resultado.hidden = true;
 
-        mostrarAvisoTiempo(
-            `❌ Ciudad "${city}" no encontrada. Comprueba que esté escrita correctamente.`,
-            "error"
-        );
+    mostrarAvisoTiempo(
+        `⚠️ No se ha podido encontrar "${city}". Comprueba el nombre de la ciudad e inténtalo de nuevo.`,
+        "error"
+    );
 
-        return;
-    }
-
+    return;
+}
     // Comprobar otros errores del servidor
     if (!respuesta.ok || datos?.error) {
         throw new Error(
